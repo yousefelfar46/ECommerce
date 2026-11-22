@@ -4,18 +4,19 @@ using ECommerce.Application;
 using ECommerce.Application.Common;
 using ECommerce.Application.MappingProfiles;
 using ECommerce.Infrastructure;
-
+using ECommerce.Infrastructure.Service;
 using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 
 builder.Services.AddControllers();
 builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+builder.Services.Configure<PaymentGatewaySettings>(builder.Configuration.GetSection("Stripe"));
 
+// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -27,7 +28,6 @@ var app = builder.Build();
 
 await app.SeedAndMigrateDataAsync();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

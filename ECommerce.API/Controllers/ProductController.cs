@@ -18,9 +18,8 @@ namespace Ecommerce.API.Controllers
             _productService = productService;
         }
 
-        //GetAll Products
-        [HttpGet]//Before Endpoint Check Cache (by cache key ) if found -> return resonse
-                 //not found -> enter endpoint -> cache -> return
+        [HttpGet]
+                 
       
         [Authorize]
         public async Task<ActionResult<PaginatedResult<ProductDto>>> GetAllProducts([FromQuery] ProductQueryParameter parameters, CancellationToken ct)
@@ -30,7 +29,6 @@ namespace Ecommerce.API.Controllers
             return ToActionResult(res);
         }
 
-        //Get Product by id
         [HttpGet("{id}")]
         public async Task<ActionResult<ProductDto>> GetProductById(int id, CancellationToken ct)
         {
@@ -38,14 +36,12 @@ namespace Ecommerce.API.Controllers
             return ToActionResult(res);
         }
 
-        //Get All Types
         [HttpGet("types")]
         public async Task<ActionResult<IReadOnlyList<TypeDto>>> GetAllTypes(CancellationToken ct)
         {
             var res = await _productService.GetAllTypesAsync(ct);
             return ToActionResult(res);
         }
-        //Get All Brands
         [HttpGet("brands")]
         public async Task<ActionResult<IReadOnlyList<BrandDto>>> GetAllBrand(CancellationToken ct)
         {

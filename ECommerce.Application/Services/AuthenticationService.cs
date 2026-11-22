@@ -7,7 +7,13 @@ namespace ECommerce.Application.Services
     internal class AuthenticationService : IAuthenticationService
     {
         private readonly IIdentityService _identityService;
-   
+        private readonly ITokenService _tokenService;
+
+        public AuthenticationService(IIdentityService identityService, ITokenService tokenService)
+        {
+            _identityService = identityService;
+            _tokenService = tokenService;
+        }
 
         public async Task<Result<bool>> CheckEmailExsistsAsync(string email, CancellationToken ct = default)
         {
@@ -24,6 +30,7 @@ namespace ECommerce.Application.Services
             {
                 Email = user.Email,
                 DisplayName = user.DisplayName,
+                Token = await GetToken(user.Id, user.Email, user.UserName)
             };
 
         }
@@ -50,6 +57,7 @@ namespace ECommerce.Application.Services
             {
                 Email = user.Email,
                 DisplayName = user.DisplayName,
+                Token = await GetToken(user.Id, user.Email, user.UserName)
             };
         }
 
@@ -65,12 +73,18 @@ namespace ECommerce.Application.Services
 
                 Email = user.Email,
                 DisplayName = user.DisplayName,
+                Token = await GetToken(user.Id, user.Email, user.UserName)
             });
 
 
         }
 
-      
+        private async Task<string> GetToken(string userId, string email, string userName)
+        {
+            var roles = await _identityService.GetUserRolesAsync(email);
+            var token = _tokenService.CreateToken(userId, email, userName, roles.Data);
+            return token;
+        }
 
 
 

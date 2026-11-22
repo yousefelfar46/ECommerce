@@ -25,15 +25,12 @@ namespace Ecommerce.API.Controllers
             => ToActionResult(await _authenticationService.RegisterAsync(registerDto));
 
 
-        //Check Email Exist 
-
         [HttpGet("emailexist")]
         public async Task<ActionResult<bool>> CheckEmail([FromQuery] string email, CancellationToken ct)
         {
             return ToActionResult(await _authenticationService.CheckEmailExsistsAsync(email, ct));
         }
-        //Get Current User 
-        [Authorize]//have token
+        [Authorize]
         [HttpGet("currentuser")]
         public async Task<ActionResult<UserDto>> GetCurrentUser(CancellationToken ct)
         {
@@ -43,8 +40,7 @@ namespace Ecommerce.API.Controllers
             return ToActionResult(await _authenticationService.GetCurrentUserAsync(GetEmailFromToken(), ct));
         }
 
-        //Get Current Address
-        [Authorize]//have token
+        [Authorize]
         [HttpGet("address")]
         public async Task<ActionResult<AddressDto>> GetCurrentAddress(CancellationToken ct)
         {
@@ -53,7 +49,6 @@ namespace Ecommerce.API.Controllers
             return ToActionResult(await _authenticationService.GetUserAddressAsync(GetEmailFromToken(), ct));
         }
 
-        //Update Current User Address
         [Authorize]
         [HttpPut("address")]
         public async Task<ActionResult<AddressDto>> UpdateUserAddress(AddressDto addressDto, CancellationToken ct)

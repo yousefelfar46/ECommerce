@@ -4,6 +4,7 @@ using ECommerce.Infrastructure.Data;
 using ECommerce.Infrastructure.DataSeeding;
 using ECommerce.Infrastructure.Identity.Data;
 using ECommerce.Infrastructure.Identity.Entities;
+using ECommerce.Infrastructure.Payments;
 using ECommerce.Infrastructure.Repositories;
 using ECommerce.Infrastructure.Service;
 using Microsoft.AspNetCore.Identity;
@@ -53,9 +54,9 @@ namespace ECommerce.Infrastructure
                 .AddEntityFrameworkStores<StoreIdentityDbContext>();
 
             services.AddScoped<IIdentityService, IdentityService>();
+            services.AddScoped<ITokenService, TokenService>();
 
-
-
+            services.AddSingleton<IPaymentGateway, StripePaymentGateway>();
 
             return services;
         }
